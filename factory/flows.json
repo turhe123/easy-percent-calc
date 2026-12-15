@@ -1,0 +1,47 @@
+{
+  "_comment": "BUILDER-OWNED. Steps the factory replays on the emulator. Each flow starts from a fresh launch. Step kinds: tap (visible text or content description), type (text into the focused field), back, wait_for (text must appear), shot (screenshot name, max 4 across all flows).",
+  "flows": [
+    {"name": "percent_of_and_increase", "steps": [
+      {"wait_for": "Enter two numbers"},
+      {"tap": "What is X% of Y"},
+      {"tap": "Percent"},
+      {"type": "15"},
+      {"tap": "Number"},
+      {"type": "200"},
+      {"wait_for": "15% of 200 = 30"},
+      {"shot": "01-percent-of"},
+      {"tap": "Increase by %"},
+      {"tap": "Number"},
+      {"type": "100"},
+      {"tap": "Percent"},
+      {"type": "10"},
+      {"wait_for": "100 + 10% = 110"}
+    ]},
+    {"name": "what_percent", "steps": [
+      {"tap": "X is what % of Y"},
+      {"tap": "Part"},
+      {"type": "50"},
+      {"tap": "Whole"},
+      {"type": "200"},
+      {"wait_for": "25%"},
+      {"shot": "02-what-percent"},
+      {"back": true},
+      {"tap": "Save to history"},
+      {"tap": "Increase by %"},
+      {"tap": "X is what % of Y"},
+      {"tap": "Part"},
+      {"type": "5"},
+      {"tap": "Whole"},
+      {"type": "0"},
+      {"wait_for": "Whole cannot be zero"},
+      {"shot": "03-zero-whole"}
+    ]},
+    {"name": "history", "steps": [
+      {"tap": "History"},
+      {"wait_for": "50 of 200 = 25%"},
+      {"shot": "04-history"},
+      {"tap": "Clear history"},
+      {"wait_for": "No saved calculations yet"}
+    ]}
+  ]
+}
